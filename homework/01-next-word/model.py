@@ -7,14 +7,13 @@ class TestLLM:
             lambda: defaultdict(int)
         )
         self.train_data: list[str] = []
-    def train(self, data):
+
+    def train(self, data: list[str]) -> None:
+        self.train_data = data
         for sentence in data:
             words = sentence.split()
-            pair_count = len(words) - 1
-
-            for i in range(pair_count):
+            for i in range(len(words) - 1):
                 self.ngram_counts[words[i]][words[i + 1]] += 1
-                
 
     def predict_next_word(self, start_word: str) -> str:
         if start_word not in self.ngram_counts:
@@ -45,7 +44,6 @@ data: list[str] = [
 
 test_llm_model: TestLLM = TestLLM()
 
-# Этот метод обучения необходимо реализовать
 test_llm_model.train(data)
 
 test_word: str = "кот"
